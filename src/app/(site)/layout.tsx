@@ -18,13 +18,10 @@ const hanken = Hanken_Grotesk({
 })
 
 export const metadata: Metadata = {
-  // The site's name on the home page's tab; every other page gives its own part, and the name is added
-  // after it (src/content/campus-cycle.ts, SITE_TITLE).
   title: SITE_TITLE,
   description:
-    'Campus Cycle: bicycle maintenance workshops and a repair clinic at the college. A fictional example site for the course Building better websites.',
+    'StudyHub helps UGent students find and reserve quiet study spaces and group study rooms across different campuses.',
 }
-
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={hanken.variable}>
