@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Repair clinic',
-  description: 'Book a time slot at the Campus Cycle repair clinic and bring your bicycle for a check or a repair.',
+  title: 'Study rooms',
+  description: 'Find a suitable study room and book an available time slot at StudyHub.',
 }
 
 export default async function ClinicsPage() {
