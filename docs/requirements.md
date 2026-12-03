@@ -1,48 +1,17 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
+Written by: gijs214
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+What the site must do, written so that someone else can check it. Each requirement expresses a need of our users, and has a check that passes or fails on the live site.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | A student can reserve an available study space or group study room for one time slot, with a name and an e-mail address and without an account, and sees a confirmation that says the reservation is saved. | Task 1, the primary task. Individual students: "I want to be sure I have a quiet place before I go to campus." Groups: "We need one room for all of us at the same time." The organisation needs to know who uses which space when, so that spaces are used efficiently. Evidence: KU Leuven KURT, looked at on 2 December 2026, lets students choose a room and a time slot before confirming; to collect from students during the usability tests before Hand-in 2. | On the page of a study space on the live site, choose a free time slot, fill in a made-up name and an e-mail address that ends in .example, and choose Reserve. The confirmation says the reservation is saved and names the space and the time slot. A team member sees the reservation in /admin under Bookings. | not yet: not built |
+| R2 | A time slot that is already fully reserved cannot be reserved again, and the page of a study space shows which time slots are still available. | Task 1. The organisation cannot manage reservations reliably if a space is reserved twice. Evidence: UGent Study Spaces, looked at on 2 December 2026, shows that students need clear information about availability; to collect during the usability tests before Hand-in 2. | On a study space's page, reserve every place of one time slot, then try one more reservation for that slot. The reservation is refused with a clear message, no extra reservation appears in /admin, and the page names the time slots that are still available. | not yet: not built |
+| R3 | A student can see, from the list of study spaces, only the spaces that have a facility they choose, such as a whiteboard, a screen or power outlets. | Task 2. Groups: "We need a room where we can all see the same slides." Evidence: which facilities matter most is still unknown; to collect during the usability tests before Hand-in 2. | On the live site's list of study spaces, choose the facility whiteboard. The list shows every space that has a whiteboard in /admin, and no other space. | not yet: not built |
+| R4 | A group can see, from the list of study spaces, only the spaces that have room for at least the number of people they give. | Task 2. Groups: "We need a room that fits all five of us." Evidence: to collect during the usability tests before Hand-in 2. | On the list of study spaces, ask for spaces for 5 people. The list shows every space with a capacity of 5 or more in /admin, and no space with a smaller capacity. | not yet: not built |
+| R5 | A student can see, from the list of study spaces, only the spaces at a location they choose. | Task 2. Individual students: "I want to study close to where my next class is." Evidence: UGent Study Spaces, looked at on 2 December 2026, shows that students need clear information about locations; to collect during the usability tests before Hand-in 2. | On the list of study spaces, choose one location. The list shows every space at that location in /admin, and no space at another location. | not yet: not built |
+| R6 | Before reserving, a student can see the location, opening hours, capacity and facilities of a study space. | Task 2 and task 1: students want to know a space suits them before they reserve it. Evidence: UGent Study Spaces, looked at on 2 December 2026, shows that students need clear information about locations and opening hours. | On the list of study spaces, open any space. Its page shows the location, the opening hours, the capacity and every facility that the space has in /admin. | not yet: not built |
+| R7 | A student can complete a reservation with the keyboard alone, always seeing which field or button they are on, and every form field has a visible label. | Task 1; the same need as R1, also for students who do not use a mouse. | On a study space's page, reserve a time slot using only the keyboard: you can always see which field or button you are on, and every field shows its label, also after you have typed in it. | not yet: not built |
+| R8 | Before reserving, a student can read what happens with their name and e-mail address, and no public page shows another student's e-mail address. | Privacy: students give personal data when they reserve. Evidence: to collect, by asking students during the usability tests what they want to know before they give their e-mail address. | On a study space's page, follow the link next to the reservation form to the privacy page: it says what is stored, why and for how long. After a test reservation, open every public page: none shows the e-mail address used. | not yet: not built |
+| R9 | On a phone, a student sees the main content of the home page and of the list of study spaces quickly. | Speed: students often look for a space on their phone on the way to campus. Evidence: to collect during the usability tests before Hand-in 2. | Run Lighthouse in Chrome in mobile mode on the live home page and on the list of study spaces. Largest Contentful Paint is 2.5 seconds or less on both pages. | not yet: not built |
