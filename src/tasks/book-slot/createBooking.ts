@@ -77,6 +77,7 @@ function readValues(formData: FormData): BookingValues {
   }
 }
 
+
 // The form's hidden requestId: a random code the clinic page made for this one form. Anything that does
 // not look like one is ignored (the booking is then saved without it).
 function readRequestId(formData: FormData): string | undefined {
