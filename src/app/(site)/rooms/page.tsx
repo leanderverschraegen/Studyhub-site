@@ -31,7 +31,7 @@ export default async function ClinicsPage() {
     <div className="pb-6">
       <PageTitle
         title="Study rooms"
-        intro="Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you."
+        intro="Find a quiet study space or group room across UGent campuses. Book a time slot first, so your spot is reserved."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
