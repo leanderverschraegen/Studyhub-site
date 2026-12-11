@@ -2,7 +2,7 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
-Written by: Leander Verschraegen
+Written by: Niels and Leander
 
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
@@ -40,6 +40,17 @@ own task replaces the booking example.
 
 - **Our many-to-many:** Study rooms (`rooms`) and Facilities (`facilities`). On each study room's page (`/rooms/<slug>`), its facilities are listed as links; on each facility's page (`/facilities/<slug>`), all study rooms offering that facility are listed.
 - **Our drawing:** Hand-drawn entity-relationship diagram of `Study rooms`, `Facilities`, `Time slots`, and `Bookings` (to be uploaded as `docs/content-model.jpg` by Niels).
+
+Four collections of our own topic (users, media and pages not counted):
+
+- **Study rooms** (`clinics`): name, slug, day, start time, end time, summary, capacity, facilities.
+- **Time slots** (`timeSlots`): starts at, places. Each time slot belongs to one study room (one-to-many).
+- **Bookings** (`bookings`): name, e-mail, note, group size. Each booking is for one time slot (one-to-many).
+- **Facilities** (`facilities`): name, slug, description.
+
+Many-to-many: a study room has several facilities, and a facility is in several study rooms. The link is stored once, on the study rooms; the facilities read it back with a join. On the site: a study room's page (/rooms/<slug>) lists its facilities as links, and each facility's page (/facilities/<slug>) lists the study rooms that have it.
+
+![Our content model](content-model.jpg)
 
 ## Sitemap
 
