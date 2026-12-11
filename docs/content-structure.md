@@ -2,20 +2,10 @@ For teams; a learner working alone can delete this file.
 
 # Content and structure
 
+Written by: Leander Verschraegen
+
 What content your site holds and how it is organised. It is read by everyone who adds a page or a
 field, so the site keeps one structure.
-
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
 
 The collection your transactional task saves into is also named in `src/course-check.config.ts`,
 with the text field that names a record: the course's checks read them there. Fill it in when your
@@ -23,131 +13,67 @@ own task replaces the booking example.
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
-
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Study room name, campus location, opening day, and hours | Which study room is open on which UGent campus and when? | UGent library and campus study space schedules | Campus coordinator in `/admin` | Home (`/`), Study rooms (`/rooms`), Study room detail (`/rooms/<slug>`) | checked |
+| Study room capacity (`Capacity`) | How many students fit in this study room? | Official room capacity limits per campus building | Campus coordinator in `/admin` | Study rooms (`/rooms`), Study room detail (`/rooms/<slug>`) | checked |
+| Study room facilities (`Facilities`) | Does this room have Wi-Fi, power outlets, silent zones, or whiteboards? | Campus facility inventory | Campus coordinator in `/admin` | Study room detail (`/rooms/<slug>`), Facility detail (`/facilities/<slug>`) | checked |
+| Upcoming time slots and remaining places (`Time Slots`) | Which upcoming dates and times can I reserve, and are places still available? | Live booking database in `/admin` | Campus coordinator in `/admin` (updated automatically on booking) | Study room detail (`/rooms/<slug>`) | checked |
+| About StudyHub and how booking works | What is StudyHub, who is it for, and how does reserving a spot work? | Team project brief and student guidelines | Content editor in `/admin` or site pages | Home (`/`), About (`/about`) | written |
+| Contact details and campus support notice | How can I reach the StudyHub team or report an issue with a study room? | Team contact details | Content editor | Contact (`/contact`) | written |
+| Privacy notice for student bookings | What happens to my name and email address when I book a study room? | Course privacy notice and data handling rules | Content editor | Privacy (`/privacy`), Booking form (`/rooms/<slug>`) | written |
 
 ## Content model
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
-
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
-
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
-
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Study rooms (`rooms`) | `name`, `slug`, `day`, `startTime`, `endTime`, `summary`, `capacity`, `facilities` |
+| Facilities (`facilities`) | `name`, `slug`, `description`, `rooms` |
+| Time slots (`time-slots`) | `room`, `startsAt`, `endsAt`, `places` |
+| Bookings (`bookings`) | `timeSlot`, `name`, `email`, `studyGoal`, `groupSize` |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Study rooms and Time slots | One-to-many (one study room has many upcoming time slots; each time slot belongs to one study room) |
+| Time slots and Bookings | One-to-many (one time slot can hold multiple bookings up to its available places; each booking reserves one time slot) |
+| Study rooms and Facilities | Many-to-many (one study room offers multiple facilities, and each facility is available in multiple study rooms) |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** Study rooms (`rooms`) and Facilities (`facilities`). On each study room's page (`/rooms/<slug>`), its facilities are listed as links; on each facility's page (`/facilities/<slug>`), all study rooms offering that facility are listed.
+- **Our drawing:** Hand-drawn entity-relationship diagram of `Study rooms`, `Facilities`, `Time slots`, and `Bookings` (to be uploaded as `docs/content-model.jpg` by Niels).
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
-
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Introduces StudyHub, explains how reserving a UGent study spot works, and highlights featured study rooms. | Study rooms (`/rooms`), Study room detail (`/rooms/<slug>`), About (`/about`), Contact (`/contact`), Privacy (`/privacy`) |
+| Study rooms | `/rooms` | Lists all available UGent study rooms with their campus, opening hours, and capacity. | Study room detail (`/rooms/<slug>`) |
+| Study room detail | `/rooms/<slug>` | Shows full room details, capacity, linked facilities, upcoming time slots, and the booking form. | Facility detail (`/facilities/<slug>`), Confirmation (`/rooms/<slug>?booked=1`) |
+| Facility detail | `/facilities/<slug>` | Describes a specific facility (such as Power outlets or Silent study zone) and lists every study room that has it. | Study room detail (`/rooms/<slug>`), Study rooms (`/rooms`) |
+| About | `/about` | Explains the purpose of StudyHub for UGent students and how campus reservations are managed. | Study rooms (`/rooms`), Contact (`/contact`) |
+| Contact | `/contact` | Provides contact details and practical information for students with questions about campus study spaces. | Home (`/`), Study rooms (`/rooms`) |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | `/rooms/<slug>` (inline confirmation banner shown after submitting a valid booking) |
+| The privacy page | `/privacy` |
+| The not-found page | Any non-existent URL (for example `/rooms/unknown-room`), showing a 404 message and a link back to Home |
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
-
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
-
-</td></tr></table>
-
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** "Home", "Study rooms", "About", "Contact"
+- **Why users will understand these words:** We chose "Study rooms" instead of generic terms like "Clinics" or "Spaces" because UGent students specifically look for a room or library space to study in, and the label matches the `/rooms` URL directly. "Home", "About", and "Contact" follow standard web conventions so first-time visitors immediately know where to find background info and support.
 
 ## Each user task, step by step
 
-<table width="100%"><tr></tr><tr><td>
+**Task 1:** Book a study room on a UGent campus.
 
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
+1. On the home page (`/`), the user clicks **Study rooms** in the navigation menu (or the primary call-to-action button).
+2. On the Study rooms page (`/rooms`), the user scans the available rooms and clicks on a study room (for example, *Kenniscentrum FPPW – Campus Dunant*).
+3. On the study room's detail page (`/rooms/<slug>`), the user checks the room's capacity and facilities, selects an upcoming time slot with available places, fills in their name, email address, and what they will work on, and clicks **Book a room**.
+4. The page displays the booking confirmation stating that the study room reservation is saved along with the room name and chosen time slot.
 
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
+**Task 2:** Find study rooms by facility.
 
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
-
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page (`/`), the user clicks **Study rooms** in the navigation menu and opens any study room's detail page (`/rooms/<slug>`).
+2. Under the room's facilities list, the user clicks a facility link (for example, **Power outlets** or **Silent study zone**).
+3. On the facility page (`/facilities/<slug>`), the user sees the facility's description and a list of all study rooms that offer that facility, and can click any listed room to open its detail page and book a slot.
