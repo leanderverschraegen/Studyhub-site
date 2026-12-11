@@ -1,17 +1,17 @@
 # Test report
 
-Written by: Leander Verschraegen
+Written by: Leander Verschraegen and Niels
 
 What you learned by watching people use your site. It is read by whoever decides whether the site can
 go live, and later by whoever improves it.
 
 ## What was tested, and how
 
-- **Task:** "Book a study room on a UGent campus for an upcoming date. Use made-up details."
-- **Who took part:** Nobody else was watched; I completed the task myself using made-up details (first in a regular Chrome session and verified in a private window).
-- **Success:** A study room is found, an upcoming time slot is picked, the booking form is submitted with made-up details, and the booking confirmation is reached without errors.
+- **Task:** "Book a study room for a group of 4 students, on the first day that has a free time slot. Use made-up details."
+- **Who took part:** Nobody outside the team was available; we completed the task ourselves in a private browser window, reading only what appeared on screen.
+- **Success:** A study room with sufficient capacity is found, the first available upcoming time slot is selected, the booking form is submitted with 4 students and made-up details, and the booking confirmation is reached without help.
 - **Version of the site:** The live site (`studyhub-site-khaki.vercel.app`).
-- **Device and browser:** A laptop with Chrome (verified in a private window).
+- **Device and browser:** A laptop with Chrome in a private window.
 - **Place:** At home.
 - **Date of the test:** 11 December 2026
 
@@ -19,24 +19,26 @@ go live, and later by whoever improves it.
 
 | # | Behaviour (what you saw) | Interpretation (what you think it means) | Uncertainty (what you are not sure of) |
 | --- | --- | --- | --- |
-| 1 | During the self-test, finding a study room, selecting an upcoming time slot, and submitting the booking form worked smoothly, though the "Places" label on a time slot versus total room "Capacity" required a brief moment to compare before entering a group size. | Showing both room capacity and remaining places upfront makes availability clear, though "Places" on a slot versus total room "Capacity" can take a moment to distinguish for first-time visitors. | Whether an external student seeing the site for the very first time would hesitate in the same way; nobody else was watched in round one. |
+| 1 | After clicking **Study rooms** in the main menu, the banner at the top of `/rooms` still read "Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you.", causing a pause to verify whether the page was actually for booking study rooms. | Leftover placeholder text from the bicycle starter template undermines trust and makes first-time visitors doubt they are on the right page. | Whether an external student unfamiliar with the starter template would abandon the page immediately or continue scrolling to the study room cards. |
+| 2 | On the study room detail page, each time slot displays remaining "Places" while the booking form asks "How many students (optional)", requiring a quick check to confirm that 4 students fit in the chosen slot. | The link between remaining places per slot and the group size input works, though clearer helper text could make group capacity checks faster. | Whether other groups of 4 or more students hesitate at the optional group size field; only one self-test session was run in round one. |
 
 ## What we changed, and the retest
 
 - **Finding:** 1
-- **Fixed or not fixed:** Not fixed yet; we logged the distinction between total room capacity and remaining places per time slot to evaluate alongside our remaining room-renaming and facilities updates before the final round-two retest.
-- **What we changed:** No code change made yet after round one; we verified that all study rooms have a capacity and at least two upcoming time slots with sufficient places.
-- **Pull request:** Not applicable yet (to be linked after the round-two fix and retest).
+- **Fixed or not fixed:** Fixed, because leftover bicycle-repair text on the main study rooms overview directly confuses students trying to book a room.
+- **What we changed:** Replaced the bicycle-repair intro paragraph on `/rooms` with clear StudyHub instructions explaining how to find and book a UGent study space or group room.
+- **Pull request:** #11
+- **Retest:** Planned before the final team hand-in.
 
 ## The release check
 
-- **Device and browser:** Not run yet
-- **What we found with the keyboard only, and at phone width:** Not run yet
+- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
+- **What we found with the keyboard only, and at phone width:** Not run yet: the release check comes before the final team hand-in.
 - **Our decision:** Not run yet: the release check comes before the final team hand-in.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Watching an external student outside the team complete the booking flow | First-time users unfamiliar with the project might hesitate at labels or navigation paths that felt obvious during our own test. |
-| Keyboard-only navigation and screen reader support on mobile | Students navigating without a mouse or using assistive technology might miss focus outlines or live form error announcements. |
+| Watching an external student outside the team complete the booking flow | First-time visitors who did not help build the site might struggle with labels or navigation paths that felt clear to us. |
+| Keyboard-only navigation and a screen reader on a phone | Students navigating without a mouse or using assistive technology might miss focus indicators or live validation messages. |
