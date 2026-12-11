@@ -2,152 +2,68 @@ For teams; a learner working alone can delete this file.
 
 # Design rationale
 
+Written by: Leander Verschraegen
+
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
-
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** Wireframe sketches were made on paper for the home page and the study room detail page at phone width (390 px) and laptop width (1100 px) before adjusting the starter layout.
+- **What we changed between them:** In our first sketch, the time slot list and the booking form were split across separate steps. In the second version, we placed the upcoming time slots directly above the booking form on the study room's detail page so students can see room capacity, available times, and the form in one continuous flow.
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
-
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `--bg` (`#ffffff`) | Main page background for high readability |
+| `--ink` (`#0f172a`) | Primary headings and body text |
+| `--muted` (`#475569`) | Secondary metadata such as campus subtitles and helper labels |
+| `--surface-mint` (`#e6f7f5`) | Hero banner and study room highlight cards |
+| `--accent-navy` (`#0f294a`) | Primary action buttons (`Study rooms`, `Book a room`) and active borders |
+| `--accent-coral` (`#fca5a5` / `#ef4444`) | Card shadow accents, status pills, and validation alerts |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| `#0f172a` | `#ffffff` | 17.9:1 | WebAIM Contrast Checker |
+| `#0f172a` | `#e6f7f5` | 16.4:1 | WebAIM Contrast Checker |
+| `#ffffff` | `#0f294a` | 14.5:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** System geometric sans-serif (`ui-sans-serif, system-ui, sans-serif`) with `16px` (`1rem`) body text, `14px` (`0.875rem`) metadata pills and form labels, and `32px–48px` bold display headings for page and room titles.
+- **Why these colours and fonts fit our users:** UGent students often check room availability quickly between classes on both smartphones and laptops. High-contrast navy text on clean white and soft mint backgrounds avoids visual fatigue and keeps campus names, opening hours, and available spots scannable at a glance.
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
-
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Home (`/`) | Single-column stacked layout: the hero title, intro text, and primary button stack vertically above the hero visual, followed by a single column of study room cards and a stacked footer. | Two-column hero banner with text on the left and image on the right, followed by a multi-column grid of study room cards and a horizontal navigation bar. |
+| Study rooms overview (`/rooms` or `/clinics`) | Single-column list of study room cards so each room's campus, day, hours, and capacity fit without horizontal scrolling. | Two-column card grid with generous spacing so students can compare multiple UGent campus rooms side by side. |
+| Study room detail (`/rooms/[slug]` or `/clinics/[slug]`) | Single-column flow: room header and capacity first, followed by the upcoming time slots and the full-width booking form below so inputs are easy to tap with one thumb. | Balanced layout pairing the room's campus details, facilities, and capacity with the available time slots and inline booking form on one screen. |
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | We show each study room's opening day, hours, maximum capacity, and exact remaining places per upcoming time slot. | On every study room card on the home/overview page and inside the time slot selector on each room's detail page. |
+| Error prevention | We disable or exclude past/full slots, validate email format and required fields before saving, and check remaining places on the server during booking. | In the booking form on each study room's detail page when choosing a time slot and group size. |
+| Fitts's Law | Primary navigation links, room cards, time slot choices, and the submit button have large, padded tap targets with clear borders. | In the top navigation bar, the `Book a room` call-to-action buttons, and the full-width form controls on mobile. |
+| Signifiers | Interactive buttons use high-contrast navy fills or rounded pill borders, while status notices combine clear text labels (`NOT OPEN YET`, `GOOD TO KNOW`) with distinct background tints rather than relying on colour alone. | Across the hero CTA, navigation pills, notice banners, and booking form submit button. |
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** Study room booking form on each study room's detail page (`/rooms/[slug]` or `/clinics/[slug]`)
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | An available upcoming time slot can be selected; Name, Email, and What you will work on (and group size where enabled) are required and empty, ready for input. |
+| Pending | After clicking `Book a room`, the submit button is disabled and shows a submitting state so the student does not send the booking twice. |
+| Invalid | If a required field is blank, the email format is invalid, or group size is out of bounds, the submission is blocked and an inline error message explains what to fix while keeping the entered values. |
+| Full | If the chosen time slot runs out of places before submission completes, the booking is refused with a clear message stating the slot is full while keeping the student's entered details intact. |
+| Failed | If a network or server error interrupts the request, an error notice tells the student the booking could not be saved and asks them to try again without clearing their inputs. |
+| Repeated | Submitting the same booking request twice for the same slot is detected and prevented so the student is not double-booked, showing a clear notice of the existing booking. |
+| Saved | A confirmation panel replaces or follows the form, clearly stating that the study room slot is booked along with the room name, chosen date/time, and student details. |
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** We replaced all bicycle repair and workshop concepts with UGent campus study spaces (`StudyHub`), added a `Capacity` field per room so students see how many people fit, added `Facilities` and group size options, and rewrote every page, admin label, and booking message into clear study-room terminology.
+- **What we kept from the starter, and why it fits your users:** We kept the starter's clean card-based layout, single-page booking flow, and responsive mobile-first spacing because students typically reserve a study spot on their phone in under a minute and need immediate clarity without nested menus.**
