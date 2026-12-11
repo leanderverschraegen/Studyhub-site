@@ -53,6 +53,7 @@ export const Clinics: CollectionConfig = {
       min: 1,
       admin: { description: 'How many students fit in the room.' },
     },
+    { name: 'facilities', type: 'relationship', relationTo: 'facilities', hasMany: true },
 
     // The reverse side (a join) of the one-to-many: one clinic has many time slots. The link is stored
     // once, in each time slot's "clinic" field.
