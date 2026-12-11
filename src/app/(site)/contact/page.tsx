@@ -38,6 +38,18 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+            {/* OpenStreetMap showing the Boekentoren in Ghent. */}
+      <iframe
+        title="Map: the Boekentoren, Ghent"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.7190%2C51.0420%2C3.7320%2C51.0470&layer=mapnik&marker=51.0446%2C3.7254"
+        loading="lazy"
+        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p>
+        <a href="https://www.openstreetmap.org/?mlat=51.0446&mlon=3.7254#map=17/51.0446/3.7254">
+          Open the map on its own page
+        </a>
+      </p>
     </PlainPage>
   )
 }
