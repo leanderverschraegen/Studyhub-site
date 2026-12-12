@@ -1,6 +1,6 @@
 # Requirements
 
-Written by: gijs214
+Written by: gijs214 Team 15
 
 What the site must do, written so that someone else can check it. Each requirement expresses a need of our users, and has a check that passes or fails on the live site.
 
