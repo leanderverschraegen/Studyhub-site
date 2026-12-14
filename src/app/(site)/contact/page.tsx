@@ -38,7 +38,15 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
-            {/* OpenStreetMap showing the Boekentoren in Ghent. */}
+      <h2 className="font-heading text-2xl font-bold">
+        Find us in Ghent
+      </h2>
+      <p>
+        The map below shows the location of the Boekentoren.
+        Use the map to explore the surrounding campus area
+        and plan your visit.
+      </p>
+      {/* OpenStreetMap showing the Boekentoren in Ghent. */}
       <iframe
         title="Map: the Boekentoren, Ghent"
         src="https://www.openstreetmap.org/export/embed.html?bbox=3.7190%2C51.0420%2C3.7320%2C51.0470&layer=mapnik&marker=51.0446%2C3.7254"
