@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-// StudyHub's hero photo: the reading room of the Boekentoren (media library, no people in it).
-const HOME_IMAGE = '5c97cc08-1e8a-44b4-b2c9-b7202fc315dc'
+// StudyHub's hero photo: the study hall at Campus Dunant (media library, no people in it).
+const HOME_IMAGE = 'd0d5865e-07ab-4b20-86c3-039bd4cc23f9'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
@@ -44,8 +44,8 @@ export default async function HomePage() {
       />
 
       <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Book a room</Badge>
+        <div className="framed grid content-start gap-4 p-6 offset-link sm:p-8">
+          <Badge tone="yellow">Book a room</Badge>
           <h2 id="clinic" className="text-2xl">Study rooms</h2>
           {clinic ? (
             <>
