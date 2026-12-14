@@ -2,7 +2,7 @@ For teams; a learner working alone can delete this file.
 
 # Design rationale
 
-Written by: Leander Verschraegen
+Written by: Leander Verschraegen, updated by Gijs Sevenois
 
 Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
 they know what each choice protects.
@@ -14,31 +14,41 @@ they know what each choice protects.
 
 ## Palette and type
 
+Our palette is StudyHub's own, inspired by Ghent University: a deep study-blue for text, UGent blue for links and the keyboard focus, and a warm UGent yellow as our signature accent. All colours are design tokens in `src/app/(site)/globals.css`.
+
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| `--bg` (`#ffffff`) | Main page background for high readability |
-| `--ink` (`#0f172a`) | Primary headings and body text |
-| `--muted` (`#475569`) | Secondary metadata such as campus subtitles and helper labels |
-| `--surface-mint` (`#e6f7f5`) | Hero banner and study room highlight cards |
-| `--accent-navy` (`#0f294a`) | Primary action buttons (`Study rooms`, `Book a room`) and active borders |
-| `--accent-coral` (`#fca5a5` / `#ef4444`) | Card shadow accents, status pills, and validation alerts |
+| `--color-canvas` (`#ffffff`) | Page background, so text stays easy to read |
+| `--color-ink` (`#0b2545`) | Headings, body text, frames and the main buttons |
+| `--color-ink-soft` (`#4b5b70`) | Secondary text such as taglines and helper labels |
+| `--color-link` (`#1e64c8`) | Links and the keyboard focus ring (UGent blue) |
+| `--color-yellow` (`#ffd200`) | Our signature colour (`--color-brand`): the solid offset behind framed cards and the marker on the current page |
+| `--color-yellow-wash` (`#fff8d6`) | Background of the hero on the home page |
+| `--color-blue-tint` (`#e8f0fb`) | Light background for secondary buttons and information notices |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| `#0f172a` | `#ffffff` | 17.9:1 | WebAIM Contrast Checker |
-| `#0f172a` | `#e6f7f5` | 16.4:1 | WebAIM Contrast Checker |
-| `#ffffff` | `#0f294a` | 14.5:1 | WebAIM Contrast Checker |
+| `#0b2545` (ink) | `#ffffff` (canvas) | 15.39:1 | WebAIM Contrast Checker |
+| `#4b5b70` (ink-soft) | `#ffffff` (canvas) | 6.93:1 | WebAIM Contrast Checker |
+| `#1e64c8` (link) | `#ffffff` (canvas) | 5.66:1 | WebAIM Contrast Checker |
+| `#0b2545` (ink) | `#fff8d6` (yellow wash, hero) | 14.40:1 | WebAIM Contrast Checker |
+| `#4b5b70` (ink-soft) | `#fff8d6` (yellow wash, hero) | 6.49:1 | WebAIM Contrast Checker |
+| `#1e64c8` (link) | `#e8f0fb` (blue tint) | 4.93:1 | WebAIM Contrast Checker |
+| `#ffffff` (canvas) | `#0b2545` (ink, buttons) | 15.39:1 | WebAIM Contrast Checker |
+| `#0b2545` (ink) | `#ffd200` (yellow) | 10.60:1 | WebAIM Contrast Checker |
 
-- **Our fonts and sizes:** System geometric sans-serif (`ui-sans-serif, system-ui, sans-serif`) with `16px` (`1rem`) body text, `14px` (`0.875rem`) metadata pills and form labels, and `32px–48px` bold display headings for page and room titles.
-- **Why these colours and fonts fit our users:** UGent students often check room availability quickly between classes on both smartphones and laptops. High-contrast navy text on clean white and soft mint backgrounds avoids visual fatigue and keeps campus names, opening hours, and available spots scannable at a glance.
+Every pair passes WCAG AA for normal text (at least 4.5:1). The yellow is never used for running text on white: it only marks offsets, the current page and warnings, always together with a word.
+
+- **Our fonts and sizes:** Figtree (SIL Open Font Licence) for headings and body text, loaded with `next/font` so it is served from our own site. Body text is 17 px (`1.0625rem`), labels 14 px, and headings grow with the window up to 72 px on the home page.
+- **Why these colours and fonts fit our users:** UGent students recognise the university's blue and yellow, which makes StudyHub feel familiar and trustworthy as a campus service. Figtree is a friendly, very readable sans-serif with clear letter shapes, which helps students scan campus names, times and remaining places quickly between classes, also on a small phone screen.
 
 ## Layout at phone and laptop width
 
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| Home (`/`) | Single-column stacked layout: the hero title, intro text, and primary button stack vertically above the hero visual, followed by a single column of study room cards and a stacked footer. | Two-column hero banner with text on the left and image on the right, followed by a multi-column grid of study room cards and a horizontal navigation bar. |
-| Study rooms overview (`/rooms` or `/clinics`) | Single-column list of study room cards so each room's campus, day, hours, and capacity fit without horizontal scrolling. | Two-column card grid with generous spacing so students can compare multiple UGent campus rooms side by side. |
-| Study room detail (`/rooms/[slug]` or `/clinics/[slug]`) | Single-column flow: room header and capacity first, followed by the upcoming time slots and the full-width booking form below so inputs are easy to tap with one thumb. | Balanced layout pairing the room's campus details, facilities, and capacity with the available time slots and inline booking form on one screen. |
+| Home (`/`) | One column: the tagline, title, intro and buttons first, then the hero photo below them. | Two columns in a yellow hero: StudyHub puts the photo on the left and the text on the right, unlike the starter. |
+| Study rooms (`/rooms`) | The facility filter, then one column of study room cards, so every card fits without horizontal scrolling. | The filter, then the study room cards in a two-column grid, so students can compare rooms side by side. |
+| Study room (`/rooms/[slug]`) | One column: the room's details and facilities, then the time slots and the full-width booking form. | The same order with more room: details and facilities above the time slots and the booking form. |
 
 ## The principles we applied
 
@@ -65,5 +75,5 @@ they know what each choice protects.
 
 ## What makes it our own
 
-- **What differs from the starter:** We replaced all bicycle repair and workshop concepts with UGent campus study spaces (`StudyHub`), added a `Capacity` field per room so students see how many people fit, added `Facilities` and group size options, and rewrote every page, admin label, and booking message into clear study-room terminology.
-- **What we kept from the starter, and why it fits your users:** We kept the starter's clean card-based layout, single-page booking flow, and responsive mobile-first spacing because students typically reserve a study spot on their phone in under a minute and need immediate clarity without nested menus.**
+- **What differs from the starter:** Our own UGent-inspired palette (deep blue, UGent blue and yellow) instead of the course colours; the Figtree font instead of Hanken Grotesk; an open-book logo in the header instead of the bicycle; rounder corners on cards, buttons and panels; a yellow hero with the photo on the left on a laptop; study room cards in two columns on a laptop; and every page, admin label and booking message rewritten in study-room words (rooms, facilities, capacity, time slots).
+- **What we kept from the starter, and why it fits our users:** We kept the card-based layout with thin frames and a solid offset, the single-page booking flow and the mobile-first spacing, because students usually book a study spot on their phone in under a minute and need immediate clarity without nested menus.
