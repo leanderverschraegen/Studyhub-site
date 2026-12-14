@@ -1,6 +1,7 @@
 // What this is: the big opening of the home page: a short line above the title (the tagline), the
 // title, one or two sentences, the main actions and a photo. No slideshow: one clear message and the
-// two things a user comes to do. On a phone the photo goes below the text.
+// two things a user comes to do. On a laptop StudyHub puts the photo on the left; on a phone it goes
+// below the text.
 //
 // What to change for your own site: the TAGLINE below. The title, text and photo come from the home
 // page's record and the media library in /admin; the actions from src/app/(site)/page.tsx.
@@ -19,7 +20,7 @@ type HeroProps = {
 
 export function Hero({ title, text, actions, image }: HeroProps) {
   return (
-    <section className="grid items-center gap-block rounded-panel bg-mint-wash p-6 sm:p-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:p-14">
+    <section className="grid items-center gap-block rounded-panel bg-yellow-wash p-6 sm:p-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14 lg:p-14">
       <div className="grid gap-5">
         <p className="text-sm font-bold tracking-[0.08em] text-ink-soft uppercase">{TAGLINE}</p>
         <h1 className="text-4xl">{title}</h1>
@@ -28,7 +29,7 @@ export function Hero({ title, text, actions, image }: HeroProps) {
       </div>
       {image && (
         // The frame and its solid offset are the course's look for a featured picture.
-        <div className="framed relative aspect-[4/3] overflow-hidden offset-purple [--offset-size:10px]">
+        <div className="framed relative aspect-[4/3] overflow-hidden offset-link [--offset-size:10px] lg:order-first">
           <Image
             src={image.src}
             alt={image.alt}

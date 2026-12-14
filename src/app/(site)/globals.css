@@ -39,14 +39,16 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
+  /* Colour: StudyHub's own palette, inspired by Ghent University: a deep study-blue for text, UGent
+     blue for links and focus, and a warm UGent yellow as the signature accent. Contrast on white
+     (WebAIM contrast checker): ink 15.39:1, ink-soft 6.93:1, link 5.66:1. */
+  --color-ink: #0b2545;
+  --color-ink-soft: #4b5b70;
   --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-line: #d3dce8;
+  --color-link: #1e64c8;
+  --color-focus: #1e64c8;
+  --color-blue-tint: #e8f0fb;
 
   --color-mint: #33dfc8;
   --color-mint-tint: #b5ebe4;
@@ -57,12 +59,12 @@
   --color-coral: #ff6868;
   --color-coral-tint: #ffb5b5;
   --color-coral-wash: #fff0f0;
-  --color-yellow: #ffcf11;
-  --color-yellow-tint: #ffeeac;
-  --color-yellow-wash: #fff9df;
+  --color-yellow: #ffd200;
+  --color-yellow-tint: #ffe97a;
+  --color-yellow-wash: #fff8d6;
 
   /* The site's signature colour: offsets behind framed items, the marker on the current page. */
-  --color-brand: var(--color-mint);
+  --color-brand: var(--color-yellow);
 
   /* States: a colour for marks, a light background for boxes. The text on them stays ink. */
   --color-success: var(--color-mint);
@@ -74,9 +76,10 @@
   --color-info: var(--color-link);
   --color-info-wash: var(--color-blue-tint);
 
-  /* Type: next/font (in layout.tsx) puts the font's real name in --font-hanken-grotesk. */
-  --font-heading: var(--font-hanken-grotesk), system-ui, sans-serif;
-  --font-body: var(--font-hanken-grotesk), system-ui, sans-serif;
+  /* Type: Figtree, a friendly, very readable sans-serif (SIL Open Font Licence). next/font (in
+     layout.tsx) puts the font's real name in --font-figtree. */
+  --font-heading: var(--font-figtree), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
   --font-sans: var(--font-body);
 
   --text-sm: 0.875rem;
@@ -104,9 +107,10 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  /* Rounder than the starter: softer, friendlier cards and buttons. */
+  --radius-control: 0.75rem;
+  --radius-frame: 1.25rem;
+  --radius-panel: 2rem;
   --frame-width: 2px;
   --offset-size: 6px;
 

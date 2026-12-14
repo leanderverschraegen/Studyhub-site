@@ -73,7 +73,7 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
           <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">Show all study rooms</ButtonLink>
         </Notice>
       ) : (
-        <ul className="grid max-w-3xl gap-block">
+        <ul className="grid gap-block md:grid-cols-2">
           {rooms.map((room) => (
             <li key={room.id} className="grid">
               <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="coral" headingLevel="h2">
