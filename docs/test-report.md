@@ -33,9 +33,9 @@ go live, and later by whoever improves it.
 
 ## The release check
 
-- **Device and browser:** Not run yet: the release check comes before the final team hand-in.
-- **What we found with the keyboard only, and at phone width:** Not run yet: the release check comes before the final team hand-in.
-- **Our decision:** Not run yet: the release check comes before the final team hand-in.
+- **Device and browser:** Run on 14 December 2026 by Gijs on the live site, on a Windows laptop in a Chromium-based browser at laptop width, and at phone width (390 px, in the browser's device emulation).
+- **What we found with the keyboard only, and at phone width:** Both tasks completed with the keyboard only (Tab, Shift+Tab, the arrow keys, Space and Enter). Task 2: on `/rooms`, the arrow keys chose "Whiteboard and group tables" in the filter and Enter on "Show rooms" listed 2 rooms. Task 1: from a room's "Book a time slot" link, Space chose a time slot, the fields were typed in, and Enter on "Book this slot" showed "Booking saved" (a test booking with T15-M4WR in the name). The blue focus ring was visible on every link, field and button. At 390 px no page needed horizontal scrolling (home, `/rooms`, the filtered list, a room's page and the confirmation). Found: the confirmation page still says "Clinic" and "Back to the clinic", words from the starter.
+- **Our decision:** Release, with a named follow-up: replace "Clinic" with "Study room" on the booking confirmation page, and test both tasks with a screen reader on a phone.
 
 ## Not tested yet
 
