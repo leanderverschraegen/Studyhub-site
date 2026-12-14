@@ -38,10 +38,10 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
-      <h2 className="font-heading text-2xl font-bold">
+      <h2 className="mt-6 mb-3 font-heading text-2xl font-bold">
         Find your way to our campus
       </h2>
-      <p>
+      <p className="mb-4 max-w-(--container-reading)">
         The map below shows the location of the Boekentoren.
         Use the map to explore the surrounding campus area
         and plan your visit.
@@ -51,7 +51,7 @@ export default async function ContactPage() {
         title="Map: the Boekentoren, Ghent"
         src="https://www.openstreetmap.org/export/embed.html?bbox=3.7190%2C51.0420%2C3.7320%2C51.0470&layer=mapnik&marker=51.0446%2C3.7254"
         loading="lazy"
-        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+        className="mb-3 h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
       />
       <p>
         <a href="https://www.openstreetmap.org/?mlat=51.0446&mlon=3.7254#map=17/51.0446/3.7254">
