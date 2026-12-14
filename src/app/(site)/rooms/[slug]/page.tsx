@@ -23,7 +23,8 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+// StudyHub's photo on each study room's page: the study hall at Campus Dunant (media library, no people in it).
+const CLINIC_IMAGE = 'd0d5865e-07ab-4b20-86c3-039bd4cc23f9'
 
 type Props = { params: Promise<{ slug: string }> }
 
