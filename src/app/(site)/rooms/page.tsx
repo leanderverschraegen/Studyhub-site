@@ -77,7 +77,7 @@ export default async function RoomsPage({ searchParams }: Props = {}) {
         <ul className="grid gap-block md:grid-cols-2">
           {rooms.map((room) => (
             <li key={room.id} className="grid">
-              <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="coral" headingLevel="h2">
+              <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="yellow" headingLevel="h2">
                 <p className="font-semibold">
                   {formatWhen(room)}
                   {room.capacity ? ` · fits ${room.capacity} students` : ''}
