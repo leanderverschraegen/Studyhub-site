@@ -85,6 +85,9 @@ Many-to-many: a study room has several facilities, and a facility is in several 
 
 **Task 2:** Find study rooms by facility.
 
-1. On the home page (`/`), the user clicks **Study rooms** in the navigation menu and opens any study room's detail page (`/rooms/<slug>`).
-2. Under the room's facilities list, the user clicks a facility link (for example, **Power outlets** or **Silent study zone**).
-3. On the facility page (`/facilities/<slug>`), the user sees the facility's description and a list of all study rooms that offer that facility, and can click any listed room to open its detail page and book a slot.
+1. On the home page, choose "Study rooms" in the menu.
+2. On /rooms, under "Facility", choose for example "Whiteboard" and choose "Show rooms".
+3. The address becomes /rooms?facility=whiteboard and the page says "Study rooms with Whiteboard: <number>", with only those rooms.
+4. Choose a room's name or "Book a time slot" to open its page.
+
+Outcome: the user knows which study rooms have the facility they need.
