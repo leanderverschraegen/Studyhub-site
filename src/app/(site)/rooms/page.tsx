@@ -13,7 +13,8 @@ import config from '@/payload.config'
 
 export const dynamic = 'force-dynamic'
 
-const ROOMS_IMAGE = 'clinic-tools'
+// StudyHub's photo for the study rooms: the study hall at Campus Dunant (media library, no people in it).
+const ROOMS_IMAGE = 'd0d5865e-07ab-4b20-86c3-039bd4cc23f9'
 
 export const metadata: Metadata = {
   title: 'Study rooms',

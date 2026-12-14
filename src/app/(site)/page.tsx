@@ -17,7 +17,8 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-const HOME_IMAGE = 'workshop-tools'
+// StudyHub's hero photo: the reading room of the Boekentoren (media library, no people in it).
+const HOME_IMAGE = '5c97cc08-1e8a-44b4-b2c9-b7202fc315dc'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
