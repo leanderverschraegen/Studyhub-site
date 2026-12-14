@@ -21,6 +21,7 @@ go live, and later by whoever improves it.
 | --- | --- | --- | --- |
 | 1 | After clicking **Study rooms** in the main menu, the banner at the top of `/rooms` still read "Bring your bicycle to the clinic for a check or a repair. Book a time slot first, so we are ready for you.", causing a pause to verify whether the page was actually for booking study rooms. | Leftover placeholder text from the bicycle starter template undermines trust and makes first-time visitors doubt they are on the right page. | Whether an external student unfamiliar with the starter template would abandon the page immediately or continue scrolling to the study room cards. |
 | 2 | On the study room detail page, each time slot displays remaining "Places" while the booking form asks "How many students (optional)", requiring a quick check to confirm that 4 students fit in the chosen slot. | The link between remaining places per slot and the group size input works, though clearer helper text could make group capacity checks faster. | Whether other groups of 4 or more students hesitate at the optional group size field; only one self-test session was run in round one. |
+| 3 | During the retest on 14 December 2026, the participant initially needed some time to find where to look for a study room but successfully completed the booking. | The booking process works, but the initial navigation could be clearer for new users. | Whether other first-time users experience the same difficulty. |
 
 ## What we changed, and the retest
 
@@ -28,7 +29,7 @@ go live, and later by whoever improves it.
 - **Fixed or not fixed:** Fixed, because leftover bicycle-repair text on the main study rooms overview directly confuses students trying to book a room.
 - **What we changed:** Replaced the bicycle-repair intro paragraph on `/rooms` with clear StudyHub instructions explaining how to find and book a UGent study space or group room.
 - **Pull request:** #11
-- **Retest:** Planned before the final team hand-in.
+- - **Retest:** On 14 December 2026, a participant outside the project team tested the live website in Ghent using an iPhone XR with Google Chrome. The participant was asked to book a study room for a group of four students on the first day with an available time slot, using made-up details. At first, the participant needed some time to figure out where to look for a study room. However, the booking was completed successfully. The primary task works, although the initial navigation could be clearer.
 
 ## The release check
 
