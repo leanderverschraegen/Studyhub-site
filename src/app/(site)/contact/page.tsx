@@ -39,7 +39,7 @@ export default async function ContactPage() {
         </dl>
       )}
       <h2 className="font-heading text-2xl font-bold">
-        Find us in Ghent
+        Find your way to our campus
       </h2>
       <p>
         The map below shows the location of the Boekentoren.
