@@ -41,5 +41,4 @@ go live, and later by whoever improves it.
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Watching an external student outside the team complete the booking flow | First-time visitors who did not help build the site might struggle with labels or navigation paths that felt clear to us. |
-| Keyboard-only navigation and a screen reader on a phone | Students navigating without a mouse or using assistive technology might miss focus indicators or live validation messages. |
+| Screen reader and keyboard-only navigation on a phone | Students using assistive technology might miss focus indicators or validation messages. |
