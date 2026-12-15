@@ -8,13 +8,13 @@ goes wrong.
 | Role | Member | Works in a pair with |
 | --- | --- | --- |
 | Releases and repository | Leander | Niels |
-| Content model and data | Niels | Leander |
-| The informational task | Emile | Jules |
-| The transactional task | Gijs | Jonas |
-| Design and accessibility | Jonas | Gijs |
-| Research and testing | Jules | Emile |
+| Content model and data | Gijs | Jules |
+| The informational task | Emile | Jonas |
+| The transactional task | Jonas | Emile |
+| Design and accessibility | Jules | Gijs |
+| Research and testing | Niels | Leander |
 
-- **How we share the roles:** As the course's default for our team size. Leander and Niels form the technical and data pair (repository, releases, content model, and migrations). Gijs and Jonas form the booking and design pair (the study room reservation task and accessibility). Emile and Jules form the informational and testing pair (browsing/filtering study rooms and running user tests).
+- **How we share the roles:** As the course's default for our team size. Leander and Niels form the technical and data pair (repository, releases, content model, and migrations). Emile and Jonas form the booking and design pair (the study room reservation task and accessibility). Gijs and Jules form the informational and testing pair (browsing/filtering study rooms and running user tests).
 
 ## How we communicate
 
@@ -26,7 +26,7 @@ goes wrong.
 ## How we decide
 
 - **What a role holder decides alone:** Small implementation details, styling tweaks, and text edits inside their own task or document.
-- **What needs the pair:** Changes to the content model and migrations (Leander & Niels), changes to the room booking form (Gijs & Jonas), or changes to the room search/filter logic and user test plan (Emile & Jules).
+- **What needs the pair:** Changes to the content model and migrations (Gijs & Jules), changes to the room booking form (Emile & Jonas), or changes to the room search/filter logic and user test plan (Leander & Niels).
 - **What needs the whole team:** Changes to the StudyHub project scope, navigation structure, user task steps, or role distribution.
 - **How we settle a disagreement, and when we write a decision record:** We discuss it in our weekly meeting and vote if needed; if we remain tied, the role holder makes the final call and writes a short decision record in `docs/`.
 
