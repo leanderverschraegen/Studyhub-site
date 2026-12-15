@@ -73,3 +73,5 @@ How to run, change and deploy the site safely:
 - **How a change goes live:** A change to the code goes live through a branch and a pull request with its preview and its AI note. Its author waits for the starter's checks, reads what they say, tests the preview and merges it into `main` once all applicable checks have passed. The production deployment and the affected functionality are then checked on the live site.
 
 - **How we go back:** To go back to the version before, use **Revert** on the merged pull request on GitHub. It opens a new pull request that undoes the change: merge it like any other, so that its build runs. Never use Vercel's "Instant Rollback" or "Promote to Production". A revert leaves the database as it is: a migration that has already run stays.
+
+- 
